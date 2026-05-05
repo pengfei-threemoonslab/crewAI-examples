@@ -1,0 +1,73 @@
+{
+  "tools": [
+    {
+      "name": "Search internet",
+      "description": "Search public web results for a user-provided topic through Serper.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Topic or phrase to search for."
+          }
+        },
+        "required": ["query"],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "idempotentHint": true
+      },
+      "auth": {
+        "scopes": ["serper:search:read"]
+      },
+      "owner": "crewai-examples"
+    },
+    {
+      "name": "Search instagram",
+      "description": "Search public Instagram-related web results for a user-provided topic through Serper.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Topic or phrase to search for on Instagram."
+          }
+        },
+        "required": ["query"],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "idempotentHint": true
+      },
+      "auth": {
+        "scopes": ["serper:search:read"]
+      },
+      "owner": "crewai-examples"
+    },
+    {
+      "name": "Scrape website content",
+      "description": "Fetch public page content through Browserless so the crew can summarize it.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "website": {
+            "type": "string",
+            "description": "Full URL to retrieve and summarize.",
+            "format": "uri"
+          }
+        },
+        "required": ["website"],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "auth": {
+        "scopes": ["browserless:content:read"]
+      },
+      "owner": "crewai-examples"
+    }
+  ]
+}

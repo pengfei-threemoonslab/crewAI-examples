@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/ThreeMoonsLab/agents-shipgate/main/docs/manifest-v0.1.json
+
+version: "0.1"
+
+project:
+  name: crewai-instagram-post-example
+
+agent:
+  name: instagram-post-crew
+  declared_purpose:
+    - Research a user-provided Instagram post idea and draft a creative post using read-only web search and page scraping tools.
+
+environment:
+  target: local
+
+tool_sources:
+  - id: crewai_agents
+    type: crewai
+    path: agents.py
+  - id: crewai_tasks
+    type: crewai
+    path: tasks.py
+  - id: langchain_search_tools
+    type: langchain
+    path: tools/search_tools.py
+  - id: langchain_browser_tools
+    type: langchain
+    path: tools/browser_tools.py
+
+langchain:
+  tool_inventories:
+    - tool-inventory.json
+
+crewai:
+  tool_inventories:
+    - tool-inventory.json
+
+permissions:
+  scopes:
+    - serper:search:read
+    - browserless:content:read
+  credential_mode: api_key
+  notes: "Example reads public search results and page content through Serper and Browserless API keys."

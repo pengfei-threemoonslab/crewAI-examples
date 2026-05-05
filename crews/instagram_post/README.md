@@ -33,6 +33,16 @@ You can change the model by changing the `MODEL` env var in the `.env` file.
   - `./agents.py`: Main file with the agents creation.
   - `./tools/`: Contains tool classes used by the agents.
 
+## Optional Static Release-Readiness Check
+This example includes a scoped `shipgate.yaml` for running [Agents Shipgate](https://github.com/ThreeMoonsLab/agents-shipgate), an optional static release-readiness check for AI agent tool surfaces. It reads the CrewAI and LangChain tool definitions plus the local tool inventory without running the crew, calling tools, connecting to Browserless or Serper, or making LLM calls.
+
+```bash
+pipx install agents-shipgate
+agents-shipgate scan -c shipgate.yaml --ci-mode advisory
+```
+
+The included inventory documents the example's read-only search and scrape tools so maintainers can review tool scope, ownership, and release-readiness metadata alongside the demo code.
+
 ## Using Local Models with Ollama
 This example run entirely local models, the CrewAI framework supports integration with both closed and local models, by using tools such as Ollama, for enhanced flexibility and customization. This allows you to utilize your own models, which can be particularly useful for specialized tasks or data privacy concerns.
 
